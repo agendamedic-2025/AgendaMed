@@ -1,0 +1,196 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mis Citas - AgendaMed</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #fce4ec);
+      margin: 0;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      text-align: center;
+      color: #007BFF;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    th {
+      background: #007BFF;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    tr:hover {
+      background: #e3f2fd;
+      transition: 0.3s;
+    }
+
+    .no-citas {
+      text-align: center;
+      padding: 20px;
+      font-size: 1.1rem;
+      color: #777;
+    }
+
+    .btn-eliminar {
+      background: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+
+    .btn-eliminar:hover {
+      background: #b02a37;
+      transform: scale(1.05);
+    }
+
+    .volver {
+      margin-top: 25px;
+      display: inline-block;
+      padding: 12px 25px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #007BFF, #00c6ff);
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    .volver:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #0056b3, #0096c7);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📅 Mis Citas Agendadas</h1>
+
+    <!-- Tabla de citas -->
+    <table>
+      <thead>
+        <tr>
+          <th>Perfil</th>
+          <th>Especialidad</th>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Centro</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody id="citasBody">
+        <!-- Las citas se cargarán aquí -->
+      </tbody>
+    </table>
+
+    <div style="text-align:center;">
+      <a href="paginaweb.html" class="volver">⬅ Volver al inicio</a>
+    </div>
+  </div>
+
+  <script>
+    const tbody = document.getElementById("citasBody");
+
+    // --- Usuario actual: toma el de login o el nombre simple si existe ---
+    const USUARIO_ACTUAL =
+      localStorage.getItem('loggedInUser') ||
+      localStorage.getItem('usuario_nombre') ||
+      'Usuario';
+
+    // (Opcional) Si no hay ninguno, pedir uno y guardarlo como respaldo
+    if (!localStorage.getItem('loggedInUser') && !localStorage.getItem('usuario_nombre')) {
+      const tmp = prompt('Escribe tu nombre para identificar tus citas:') || 'Usuario';
+      localStorage.setItem('usuario_nombre', tmp);
+    }
+
+    // --- Migrar citas existentes que no tengan "perfil" ---
+    (function migrarPerfilEnCitas() {
+      const citas = JSON.parse(localStorage.getItem("citas")) || [];
+      let huboCambios = false;
+      for (const c of citas) {
+        if (!c.perfil || !c.perfil.trim()) {
+          c.perfil = USUARIO_ACTUAL;
+          huboCambios = true;
+        }
+      }
+      if (huboCambios) {
+        localStorage.setItem("citas", JSON.stringify(citas));
+      }
+    })();
+
+    // Mostrar citas en la tabla
+    function cargarCitas() {
+      const citas = JSON.parse(localStorage.getItem("citas")) || [];
+      tbody.innerHTML = "";
+
+      if (citas.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="no-citas">No tienes citas agendadas.</td></tr>`;
+      } else {
+        citas.forEach((cita, index) => {
+          const fila = `
+            <tr>
+              <td>👤 ${cita.perfil || "Usuario desconocido"}</td>
+              <td>${cita.especialidad}</td>
+              <td>${cita.fecha}</td>
+              <td>${cita.hora}</td>
+              <td>${cita.centro}</td>
+              <td><button class="btn-eliminar" onclick="eliminarCita(${index})">❌ Eliminar</button></td>
+            </tr>`;
+          tbody.innerHTML += fila;
+        });
+      }
+    }
+
+    // Eliminar cita
+    function eliminarCita(index) {
+      const citas = JSON.parse(localStorage.getItem("citas")) || [];
+      if (confirm("¿Seguro que quieres eliminar esta cita?")) {
+        citas.splice(index, 1);
+        localStorage.setItem("citas", JSON.stringify(citas));
+        cargarCitas();
+      }
+    }
+
+    // Cargar citas al entrar
+    cargarCitas();
+  </script>
+</body>
+</html>

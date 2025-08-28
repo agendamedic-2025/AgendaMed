@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Agendar Cita - Dermatología</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      max-width: 450px;
+      width: 100%;
+      animation: fadeIn 0.7s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      text-align: center;
+      color: #007BFF;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.7rem;
+      margin-top: 0.4rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #007BFF;
+      box-shadow: 0 0 6px rgba(0,123,255,0.4);
+    }
+
+    button {
+      margin-top: 2rem;
+      padding: 0.9rem;
+      width: 100%;
+      background: linear-gradient(135deg, #007BFF, #00c6ff);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #0056b3, #0096c7);
+      transform: scale(1.03);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .footer a {
+      text-decoration: none;
+      color: #007BFF;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .footer a:hover {
+      color: #0056b3;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Agendar Cita</h1>
+    <form id="formCita">
+      <label>Fecha:</label>
+      <input type="date" id="fecha" required>
+
+      <label>Hora:</label>
+      <input type="time" id="hora" required>
+
+      <label>Centro:</label>
+      <input type="text" id="centro" placeholder="Ej: Clínica Central" required>
+
+      <button type="submit">✅ Agendar Cita</button>
+    </form>
+
+    <div class="footer">
+      <a href="ver_citas.html">📋 Ver citas agendadas</a>
+    </div>
+  </div>
+
+  <script>
+    // --- 1) Bloque de fecha mínima ---
+    const inputFecha = document.getElementById("fecha");
+    const hoy = new Date().toISOString().split("T")[0];
+    inputFecha.setAttribute("min", hoy);
+
+    // --- 2) Manejar envío del formulario ---
+    document.getElementById("formCita").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const fechaSeleccionada = document.getElementById("fecha").value;
+      const hoyISO = new Date().toISOString().split("T")[0];
+
+      // Validación extra
+      if (fechaSeleccionada < hoyISO) {
+        alert("⚠️ No puedes agendar citas en fechas anteriores a hoy.");
+        return;
+      }
+
+      const cita = {
+        especialidad: "Ginecología",
+        fecha: document.getElementById("fecha").value,
+        hora: document.getElementById("hora").value,
+        centro: document.getElementById("centro").value
+      };
+
+      let citas = JSON.parse(localStorage.getItem("citas")) || [];
+      citas.push(cita);
+      localStorage.setItem("citas", JSON.stringify(citas));
+
+      alert("✅ Cita de Ginecología agendada con éxito.");
+      window.location.href = "ver_citas.html";
+    });
+  </script>
+</body>
+</html>

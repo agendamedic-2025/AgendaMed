@@ -1,0 +1,202 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgendaMed</title>
+  <style>
+    /* 🔹 Fondo degradado animado */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(-45deg, #007BFF, #00c6ff, #ff6ec7, #f8cdda);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: start;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* 🔹 Panel principal estilo glass */
+    .panel-container {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 2rem 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      max-width: 650px;
+      width: 100%;
+      backdrop-filter: blur(12px);
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* 🔹 Título */
+    h1 {
+      font-size: 2rem;
+      color: #007BFF;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    p {
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* 🔹 Opciones del menú */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .option {
+      padding: 1rem;
+      border: 2px solid #007BFF;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: bold;
+      color: #007BFF;
+      cursor: pointer;
+      background: white;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,123,255,0.15);
+    }
+
+    .option:hover {
+      background: linear-gradient(135deg, #007BFF, #00c6ff);
+      color: white;
+      transform: scale(1.05);
+      box-shadow: 0 6px 18px rgba(0,123,255,0.35);
+    }
+
+    /* 🔹 Footer */
+    .footer {
+      margin-top: 2rem;
+      font-style: italic;
+      text-align: center;
+      color: #444;
+      font-size: 0.95rem;
+    }
+
+    /* 🔹 Cerrar sesión */
+    .logout {
+      display: block;
+      text-align: center;
+      margin-top: 2rem;
+      padding: 0.7rem;
+      background: linear-gradient(135deg, #ff4b5c, #ff6a88);
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .logout:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #d90429, #ff4757);
+      box-shadow: 0 6px 16px rgba(255,0,72,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    // -------- AUTORIZACIÓN --------
+    const user = localStorage.getItem('loggedInUser');
+    const role = localStorage.getItem('userRole');
+
+    if (!user || role !== 'user') {
+      alert("Debe iniciar sesión para acceder a este panel.");
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <div class="panel-container">
+    <h1>AgendaMed</h1>
+    <p>Bienvenido/a <strong id="usuarioNombre"></strong></p>
+
+    <p>
+      Desde esta página podrá gestionar todas sus citas médicas, consultar centros de salud cercanos, 
+      actualizar su perfil médico y acceder a opciones de atención urgente si lo necesita.
+    </p>
+
+    <p><strong>¿Qué desea hacer hoy?</strong></p>
+
+    <div class="options">
+      <div class="option" onclick="agendarCita()">
+        Agendar una nueva cita y ver centros de atención disponibles
+      </div>
+      <div class="option" onclick="verCitas()">
+        Ver mis citas agendadas
+      </div>
+      <div class="option" onclick="editarPerfil()">
+        Consultar o editar su perfil médico
+      </div>
+      <div class="option" onclick="atencionEmergencia()">
+        Solicitar atención de emergencia
+      </div>
+    </div>
+
+    <div class="logout" onclick="cerrarSesion()">
+      Cerrar sesión
+    </div>
+
+    <div class="footer">
+      Su bienestar es nuestra prioridad. Gracias por utilizar AgendaMed.
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('usuarioNombre').textContent = localStorage.getItem('loggedInUser');
+
+    function destroySesion() {
+      localStorage.removeItem('loggedInUser');
+      localStorage.removeItem('userRole');
+      sessionStorage.clear();
+    }
+
+    function cerrarSesion() {
+      if (confirm("¿Deseas cerrar sesión?")) {
+        destroySesion();
+        alert("Sesión cerrada correctamente.");
+        window.location.href = "login.html";
+      }
+    }
+
+    function agendarCita() {
+      window.location.href = 'citas.html';
+    }
+
+    function verCitas() {
+      window.location.href = 'ver_citas.html';
+    }
+
+    function editarPerfil() {
+      window.location.href = 'perfil.html';
+    }
+
+    function atencionEmergencia() {
+      window.location.href = 'emergencia.html';
+    }
+  </script>
+</body>
+</html>

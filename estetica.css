@@ -1,0 +1,64 @@
+/* General */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f8ff;
+  margin: 0;
+  padding: 2rem;
+  color: #000;
+  font-weight: bold; /* ← Negrita en todo el texto */
+}
+
+/* Contenedor principal */
+.contenedor {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 800px;
+  margin: auto;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Títulos */
+h1, h2 {
+  color: #007BFF;
+  margin-bottom: 1rem;
+}
+
+/* Lista de citas médicas */
+.areas-lista {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.areas-lista li {
+  background-color: #40E0D0; /* Color turquesa */
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.areas-lista li a {
+  color: #000;
+  text-decoration: none;
+  display: block;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.areas-lista li:hover {
+  background-color: #30cfc0;
+}
+
+/* Enlace para volver */
+.volver {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.volver a {
+  color: #007BFF;
+  text-decoration: underline;
+  font-size: 1rem;
+}

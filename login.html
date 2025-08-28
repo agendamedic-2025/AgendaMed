@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgendaMed - Login y Registro</title>
+  <style>
+    /* Fondo animado con gradiente fluido */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(270deg, #007BFF, #00C9FF, #92FE9D, #fbc531);
+      background-size: 800% 800%;
+      animation: gradientFlow 18s ease infinite;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Caja principal */
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      width: 350px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Línea decorativa superior */
+    .container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, #007BFF, #00C9FF, #92FE9D, #fbc531);
+      background-size: 300% 300%;
+      animation: flowBar 6s linear infinite;
+    }
+
+    @keyframes flowBar {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      color: #007BFF;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+      color: #444;
+    }
+
+    label {
+      display: block;
+      margin: 0.5rem 0 0.2rem;
+      font-weight: bold;
+      color: #333;
+    }
+    input[type="text"], input[type="password"], input[type="email"], input[type="tel"] {
+      width: 100%;
+      padding: 0.6rem;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      transition: border 0.3s;
+    }
+    input:focus {
+      border-color: #007BFF;
+      box-shadow: 0 0 6px rgba(0,123,255,0.4);
+    }
+
+    button {
+      margin-top: 1rem;
+      width: 100%;
+      padding: 0.7rem;
+      background: linear-gradient(90deg, #007BFF, #00C9FF);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      border-radius: 6px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(0,123,255,0.3);
+    }
+
+    .error, .success {
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    .error { color: red; }
+    .success { color: green; }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: #007BFF;
+      cursor: pointer;
+      text-decoration: underline;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      display: block;
+      text-align: center;
+    }
+
+    .forgot-link {
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+      text-align: right;
+    }
+    .forgot-link a {
+      color: #007BFF;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><strong>Bienvenidos a AgendaMed!!</strong></h1>
+    <h2 id="formTitle">Iniciar Sesión</h2>
+
+    <!-- Inicio de sesión -->
+    <form id="loginForm">
+      <label for="loginUsername">Usuario</label>
+      <input type="text" id="loginUsername" required />
+
+      <label for="loginPassword">Contraseña</label>
+      <input type="password" id="loginPassword" required />
+
+      <div class="forgot-link">
+        <a id="forgotPassword">¿Olvidó su contraseña?</a>
+      </div>
+
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <!-- Registro -->
+    <form id="registerForm" style="display:none;">
+      <label for="registerUsername">Usuario</label>
+      <input type="text" id="registerUsername" required />
+
+      <label for="registerEmail">Correo electrónico</label>
+      <input type="email" id="registerEmail" required />
+
+      <label for="registerPhone">Número de teléfono</label>
+      <input type="tel" id="registerPhone" required />
+
+      <label for="registerPassword">Contraseña</label>
+      <input type="password" id="registerPassword" required />
+
+      <label for="registerPassword2">Confirmar contraseña</label>
+      <input type="password" id="registerPassword2" required />
+
+      <button type="submit">Registrar</button>
+    </form>
+
+    <button id="toggleBtn" class="link-btn">¿No tienes cuenta? Regístrate</button>
+
+    <div id="message" class="error"></div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const toggleBtn = document.getElementById('toggleBtn');
+    const forgotPassword = document.getElementById('forgotPassword');
+    const messageDiv = document.getElementById('message');
+    const formTitle = document.getElementById('formTitle');
+
+    toggleBtn.addEventListener('click', () => {
+      messageDiv.textContent = '';
+      if (loginForm.style.display === 'none') {
+        loginForm.style.display = 'block';
+        registerForm.style.display = 'none';
+        formTitle.textContent = 'Iniciar Sesión';
+        toggleBtn.textContent = '¿No tienes cuenta? Regístrate';
+      } else {
+        loginForm.style.display = 'none';
+        registerForm.style.display = 'block';
+        formTitle.textContent = 'Registrarse';
+        toggleBtn.textContent = '¿Ya tienes cuenta? Inicia sesión';
+      }
+    });
+
+    function getUsers() {
+      const data = localStorage.getItem('users');
+      return data ? JSON.parse(data) : {};
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem('users', JSON.stringify(users));
+    }
+
+    // Iniciar sesión
+    loginForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const users = getUsers();
+
+      if (users[username] && users[username].password === password) {
+        localStorage.setItem('loggedInUser', username);
+        localStorage.setItem('userRole', 'user');
+        alert('¡Login exitoso! Bienvenido/a ' + username);
+        window.location.href = "paginaweb.html";
+      } else {
+        messageDiv.textContent = 'Usuario o contraseña incorrectos.';
+        messageDiv.className = 'error';
+      }
+    });
+
+    // Registro
+    registerForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const username = document.getElementById('registerUsername').value.trim();
+      const email = document.getElementById('registerEmail').value.trim();
+      const phone = document.getElementById('registerPhone').value.trim();
+      const password = document.getElementById('registerPassword').value.trim();
+      const password2 = document.getElementById('registerPassword2').value.trim();
+      const users = getUsers();
+
+      if (users[username]) {
+        messageDiv.textContent = 'El usuario ya existe.';
+        messageDiv.className = 'error';
+        return;
+      }
+      if (password !== password2) {
+        messageDiv.textContent = 'Las contraseñas no coinciden.';
+        messageDiv.className = 'error';
+        return;
+      }
+
+      users[username] = { password, email, phone };
+      saveUsers(users);
+
+      messageDiv.textContent = 'Registro exitoso. Ahora puedes iniciar sesión.';
+      messageDiv.className = 'success';
+      registerForm.reset();
+      toggleBtn.click(); 
+    });
+
+    // Recuperar contraseña
+    forgotPassword.addEventListener('click', () => {
+      const username = prompt('Ingrese su nombre de usuario:');
+      const users = getUsers();
+
+      if (!username || !users[username]) {
+        alert('Usuario no encontrado.');
+        return;
+      }
+
+      const newPass = prompt('Ingrese una nueva contraseña:');
+      if (newPass && newPass.length >= 4) {
+        users[username].password = newPass;
+        saveUsers(users);
+        alert('Contraseña actualizada correctamente.');
+      } else {
+        alert('La contraseña debe tener al menos 4 caracteres.');
+      }
+    });
+  </script>
+</body>
+</html>

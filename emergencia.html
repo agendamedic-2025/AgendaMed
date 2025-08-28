@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgendaMed - Atención de Emergencia</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(270deg, #ff4d4d, #ffcc00, #ff1a1a, #ff6666);
+      background-size: 600% 600%;
+      animation: alertaFondo 10s ease infinite;
+    }
+
+    @keyframes alertaFondo {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .container {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      animation: aparecer 0.8s ease forwards;
+      transform: translateY(20px);
+      opacity: 0;
+    }
+
+    @keyframes aparecer {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    h1 {
+      color: #d32f2f;
+      margin-bottom: 1rem;
+      font-size: 2rem;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    p {
+      margin-bottom: 1.8rem;
+      font-size: 1.2rem;
+      color: #444;
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff1a1a, #cc0000);
+      color: white;
+      border: none;
+      padding: 1.2rem 2.5rem;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1.3rem;
+      width: 100%;
+      box-shadow: 0 0 20px rgba(255,0,0,0.6);
+      animation: latido 1.2s infinite;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #ff4d4d, #b30000);
+    }
+
+    .back-link {
+      margin-top: 1.8rem;
+      color: #d32f2f;
+      cursor: pointer;
+      font-weight: bold;
+      display: inline-block;
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: #9a1a1a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚨 Atención de Emergencia 🚨</h1>
+    <p>
+      En caso de emergencia, puede solicitar una ambulancia o asistencia inmediata desde esta sección.
+    </p>
+    <button onclick="solicitarAmbulancia()">🚑 Solicitar ambulancia</button>
+
+    <div class="back-link" onclick="volver()">← Volver al inicio</div>
+  </div>
+
+  <script>
+    function solicitarAmbulancia() {
+      alert('🚑 Su solicitud de ambulancia ha sido enviada. ¡Ayuda está en camino!');
+      // Aquí podrías agregar lógica real de solicitud o redireccionar a un sistema real.
+    }
+
+    function volver() {
+      window.location.href = 'paginaweb.html';
+    }
+  </script>
+</body>
+</html>

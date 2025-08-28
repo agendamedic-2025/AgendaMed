@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgendaMed - Bienvenida</title>
+  <style>
+    /* 🔹 Fondo degradado animado */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(-45deg, #007BFF, #00c6ff, #ff6ec7, #f8cdda);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* 🔹 Caja central estilo glassmorphism */
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 800px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.95);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    /* 🔹 Título */
+    h1 {
+      color: #007BFF;
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    em {
+      display: block;
+      margin-bottom: 1.5rem;
+      color: #333;
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+
+    p {
+      text-align: justify;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    ul {
+      text-align: left;
+      padding-left: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #333;
+    }
+
+    ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* 🔹 Botón mejorado */
+    button {
+      background: linear-gradient(135deg, #007BFF, #00c6ff);
+      color: white;
+      padding: 0.9rem 2rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 1rem;
+      box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+      transition: all 0.3s ease-in-out;
+    }
+
+    button:hover {
+      transform: scale(1.07);
+      background: linear-gradient(135deg, #0056b3, #0096c7);
+      box-shadow: 0 8px 20px rgba(0, 123, 255, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <!--Este codigo es para dar la bienvenida-->
+  <div class="container">
+    <h1>Bienvenidos a <strong>AgendaMed</strong>!</h1>
+    <em>“Conectamos tu bienestar con la atención que necesitas, cuando la necesitas”</em>
+
+    <p><strong>AgendaMed</strong> es una aplicación innovadora diseñada para optimizar la programación de citas médicas, priorizando el nivel de urgencia del paciente y eliminando la necesidad de hacer filas o esperar turnos de manera presencial.</p>
+
+    <p>Gracias a la geolocalización, la plataforma ofrece al usuario una lista de centros de atención cercanos, tanto públicos como privados, permitiendo seleccionar el área médica requerida y el horario más conveniente para su consulta.</p>
+    <!--Y el siguiente codigo es para presentar las funcionalidades de AgendaMed-->
+    <p><strong>Entre sus principales funcionalidades, AgendaMed permite:</strong></p>
+    <ul>
+      <li>Agendar citas médicas de acuerdo con el nivel de urgencia del paciente.</li>
+      <li>Consultar centros de salud cercanos utilizando la ubicación actual del usuario.</li>
+      <li>Filtrar opciones según el tipo de centro (público o privado) y el área médica requerida.</li>
+      <li>Seleccionar la hora deseada para la atención médica.</li>
+      <li>Solicitar una ambulancia en caso de emergencia.</li>
+      <li>Programar una cita inmediata o cercana en servicios de urgencias.</li>
+    </ul>
+
+    <p>Con AgendaMed, el acceso a la atención médica es más rápido, ordenado y eficiente, adaptado a las necesidades reales de cada paciente.</p>
+
+    <a href="login.html">
+      <!--Este boton sirve para iniciar sesion en la pagina web-->
+      <button>🚀 Iniciar sesión</button>
+    </a>
+  </div>
+</body>
+</html>
